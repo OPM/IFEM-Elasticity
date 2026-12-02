@@ -116,9 +116,10 @@ protected:
   //! \param ngnod Total number of global nodes in the model (might be updated)
   //! \param[in] basis Which basis to apply the constraint to (mixed methods)
   //! \param[in] ovrD If \e true, override conflicting Dirichlet conditions
+  //! \param[in] closure Which end points the item leaves out
   virtual bool addConstraint(int patch, int lndx, int ldim,
                              int dirs, int code, int& ngnod,
-                             char basis, bool ovrD);
+                             char basis, bool ovrD, char closure);
 
   //! \brief Initializes material properties for integration of interior terms.
   //! \param[in] propInd Physical property index

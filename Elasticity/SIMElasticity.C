@@ -776,7 +776,7 @@ bool SIMElasticity<Dim>::parse (const tinyxml2::XMLElement* elem)
 template<class Dim>
 bool SIMElasticity<Dim>::addConstraint (int patch, int lndx, int ldim,
                                         int dirs, int code, int& ngnod,
-                                        char basis, bool ovrD)
+                                        char basis, bool ovrD, char closure)
 {
   if (patch == 0 && ldim == 0)
     if (std::pair<int,Vec3>* masterPt = this->getDiscretePoint(lndx); masterPt)
@@ -799,7 +799,8 @@ bool SIMElasticity<Dim>::addConstraint (int patch, int lndx, int ldim,
       return false;
     }
 
-  return this->Dim::addConstraint(patch,lndx,ldim,dirs,code,ngnod,basis,ovrD);
+  return this->Dim::addConstraint(patch,lndx,ldim,dirs,code,ngnod,basis,ovrD,
+                                  closure);
 }
 
 
